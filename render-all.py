@@ -3,29 +3,37 @@ import datetime
 import os
 import subprocess
 
+from termcolor import colored
+
 dir_path = os.path.dirname(os.path.realpath(__file__))
 
 pbrt_exe = "~/Dropbox/infinite-loop/pbrt-minus/build/pbrt-minus"
 
-simple_scenes = [
-    "cornell-box/cornell-box-volume.pbrt",
+cornell_box_scenes = [
     "cornell-box/cornell-box-specular.pbrt",
     "cornell-box/cornell-box-specular-volume.pbrt",
     "cornell-box/cornell-box-silver.pbrt",
-    "cornell-box/cornell-box-environment-map.pbrt",
-    "cornell-box/smallpt.pbrt",
+]
+
+simple_scenes = [
+    "material-testball/volumetric-sequance.pbrt",
     "killeroos/killeroo-gold.pbrt",
     "killeroos/killeroo-coated-gold.pbrt",
-    "killeroos/killeroo-simple.pbrt",
     "lte-orb/lte-orb-rough-glass.pbrt",
     "lte-orb/lte-orb-silver.pbrt",
+    "crown/crown.pbrt",
+    "pbrt-book/book.pbrt",
+    "ganesha/ganesha.pbrt",
+    "ganesha/ganesha-coated-gold.pbrt",
+    "veach-mis/veach-mis-colorized.pbrt",
+    "veach-ajar/veach-ajar.pbrt",
 ]
+
 
 quality_scenes = [
     "material-testball/material-testball-sequence.pbrt",
     "material-testball/volumetric-sequance.pbrt",
     "veach-ajar/veach-ajar.pbrt",
-    "veach-mis/veach-mis-colorized.pbrt",
     "volumetric-caustic/volumetric-caustic.pbrt",
     "caustic-glass/caustic-glass-v4.pbrt",
     "bathroom/bathroom.pbrt",
@@ -33,8 +41,6 @@ quality_scenes = [
     "living-room/living-room.pbrt",
     "staircase/staircase.pbrt",
     "staircase2/staircase2.pbrt",
-    "pbrt-book/book.pbrt",
-    "crown/crown.pbrt",
     "ganesha/ganesha.pbrt",
     "ganesha/ganesha-coated-gold.pbrt",
     "bmw-m6/bmw-m6.pbrt",
@@ -106,12 +112,19 @@ def get_current_time():
     return datetime.datetime.now().strftime("%m-%d-%H-%M")
 
 
-def regular_render(_folder: str):
+def get_today_date():
+    return datetime.datetime.now().strftime("%m-%d")
+
+
+def regular_render():
     spp = 1024
 
-    os.chdir(_folder)
-    for scene_file in transparent_machines:
-        print("{}: rendering {}".format(_folder, scene_file))
+    folder = f"render-regular-{spp}"
+    bash("mkdir -p {}".format(folder))
+
+    os.chdir(folder)
+    for scene_file in temp_scenes:
+        print("{}: rendering {}".format(folder, scene_file))
 
         output = os.path.basename(scene_file).replace(".pbrt", "-{}.png".format(spp))
 
@@ -124,8 +137,10 @@ def regular_render(_folder: str):
 
         print("\n")
 
+    print("\n\nout folder: {}".format(colored(folder, "green")))
 
-def debug_run(_folder: str):
+
+def debug_run():
     # scene_file = "ganesha/ganesha.pbrt"
     # scene_file = "ganesha/ganesha-coated-gold.pbrt"
     # scene_file = "bmw-m6/bmw-m6.pbrt"
@@ -148,72 +163,87 @@ def debug_run(_folder: str):
 
     # scene_file = "material-testball/material-testball-sequence.pbrt"
 
-    scene_file = "transparent-machines/frame675.pbrt"
-    os.chdir(_folder)
+    # scene_file = "transparent-machines/frame675.pbrt"
 
-    for spp in [16**2, 32**2, 64**2]:
+    scene_file = "ganesha/ganesha.pbrt"
+
+    folder = "render-debug-{}".format(get_current_time())
+    bash("mkdir -p {}".format(folder))
+
+    os.chdir(folder)
+
+    for exp in range(0, 10):
+        spp = 2**exp
+
         output = os.path.basename(scene_file).replace(".pbrt", "-{}.png".format(spp))
 
         command = "{} ../{} --spp {} --outfile {}".format(
             pbrt_exe, scene_file, spp, output
         )
 
-        print("{}: rendering {}".format(_folder, scene_file))
+        print("{}: rendering {}".format(folder, scene_file))
 
         if bash(command) != 0:
             raise Exception("\n\n fail rendering {}\n\n".format(scene_file))
         print("\n")
 
+    print("\n\nout folder: {}".format(colored(folder, "green")))
 
-def quality_render(_folder: str):
+
+def quality_render():
     spp = 25
 
-    os.chdir(_folder)
+    folder = f"render-quality-{spp}"
+
+    bash("mkdir -p {}".format(folder))
+
+    os.chdir(folder)
     for scene_file in quality_scenes:
         output = os.path.basename(scene_file).replace(".pbrt", "-{}.png".format(spp))
         command = "{} ../{} --spp {} --outfile {}".format(
             pbrt_exe, scene_file, spp, output
         )
 
-        print("{}: rendering {}".format(_folder, scene_file))
+        print("{}: rendering {}".format(folder, scene_file))
 
         if bash(command) != 0:
             raise Exception("\n\n fail rendering {}\n\n".format(scene_file))
         print("\n")
 
+    print("\n\nout folder: {}".format(colored(folder, "green")))
 
-def poster_render(_folder: str):
-    spp = 1024
 
-    os.chdir(_folder)
-    for scene_file in poster_scenes:
+def poster_render():
+    spp = 64
+    folder = f"render-poster-{spp}"
+
+    bash("mkdir -p {}".format(folder))
+
+    os.chdir(folder)
+    for scene_file in poster_scenes + quality_scenes:
         # for scene_file in transparent_machines:
 
         output = os.path.basename(scene_file).replace(".pbrt", "-{}.png".format(spp))
+
+        if os.path.isfile(output):
+            text = "{}: skip rendering {}".format(
+                colored("WARNING", "yellow"),
+                colored(scene_file, "red"),
+            )
+            print(text)
+            continue
+
         command = "{} ../{} --spp {} --outfile {}".format(
             pbrt_exe, scene_file, spp, output
         )
 
-        print("{}: rendering {}".format(_folder, scene_file))
+        print("{}: rendering {}".format(folder, scene_file))
 
         if bash(command) != 0:
             raise Exception("\n\n fail rendering {}\n\n".format(scene_file))
         print("\n")
 
-
-def memory_test(_folder: str):
-    os.chdir(_folder)
-
-    for scene_file in quality_scenes:
-        command = "compute-sanitizer --tool memcheck --leak-check full {} ../{} --spp 1".format(
-            pbrt_exe, scene_file
-        )
-
-        print("{}: rendering {}".format(_folder, scene_file))
-
-        if bash(command) != 0:
-            raise Exception("\n\n fail rendering {}\n\n".format(scene_file))
-        print("\n")
+    print("\n\nout folder: {}".format(colored(folder, "green")))
 
 
 if __name__ == "__main__":
@@ -224,8 +254,6 @@ if __name__ == "__main__":
     parser.add_argument("--regular", default=False, action="store_true")  # on/off flag
 
     parser.add_argument("--debug", default=False, action="store_true")  # on/off flag
-
-    parser.add_argument("--memory", default=False, action="store_true")  # on/off flag
 
     parser.add_argument("--quality", default=False, action="store_true")  # on/off flag
 
@@ -238,29 +266,17 @@ if __name__ == "__main__":
     names = [name for name, enabled in vars(args).items() if enabled]
     mode = names[0]
 
-    folder = "out-{}-{}".format(get_current_time(), mode)
-
-    bash("mkdir -p {}".format(folder))
-
     if args.regular:
-        regular_render(folder)
+        regular_render()
 
     elif args.debug:
-        debug_run(folder)
-
-    elif args.memory:
-        memory_test(folder)
+        debug_run()
 
     elif args.quality:
-        quality_render(folder)
+        quality_render()
 
     elif args.poster:
-        poster_render(folder)
-
-    elif args.surfacenormal:
-        surfacenormal_render(folder)
+        poster_render()
 
     else:
         raise Exception("unknown mode: {}".format(mode))
-
-    print("\n\nout folder: {}".format(folder))
