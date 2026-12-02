@@ -12,7 +12,7 @@ Film "rgb"
     "integer xresolution" [ 1920 ]
     "integer yresolution" [ 840 ]
 
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 1024 ]
 
 WorldBegin

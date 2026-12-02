@@ -14,7 +14,7 @@ Camera "perspective"
     "float lensradius" [ 0.1 ]
     "float focaldistance" [ 17 ]
     "float fov" [ 47 ]
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 512 ]
 #Integrator "volpath"
 #    "integer maxdepth" [ 100 ]

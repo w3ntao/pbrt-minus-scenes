@@ -1,4 +1,4 @@
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 1024 ]
 PixelFilter "gaussian"
 Film "rgb" "float iso" 400

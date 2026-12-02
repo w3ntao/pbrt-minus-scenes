@@ -10,7 +10,7 @@ Film "rgb"
     "integer yresolution" [ 1000 ]
     "integer xresolution" [ 700 ]
 
-Sampler "sobol"
+Sampler "zsobol"
     "integer pixelsamples" [ 32 ]
 
 Integrator "mlt"

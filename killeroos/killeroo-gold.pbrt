@@ -7,7 +7,7 @@ Film "rgb"
     "string filename" [ "killeroo-gold.exr" ]
     "integer yresolution" [ 1026 ]
     "integer xresolution" [ 1368 ]
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 512 ]
 
 

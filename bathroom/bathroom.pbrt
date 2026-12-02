@@ -1,7 +1,7 @@
 Integrator "path"
     "integer maxdepth" [ 17 ]
 Transform [ 0.659198 0.0116337 -0.751879 -0 -4.65661e-10 0.99988 0.015471 -0 -0.751969 0.0101985 -0.659119 -0 -0.175909 -0.910059 -0.158677 1  ]
-Sampler "sobol"
+Sampler "zsobol"
     "integer pixelsamples" [ 64 ]
 PixelFilter "triangle"
     "float xradius" [ 1 ]

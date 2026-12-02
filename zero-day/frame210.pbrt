@@ -11,7 +11,7 @@ Film "rgb"
     "float whitebalance" 5500
     "float iso" 125
 
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 1024 ]
 
 Integrator "path"

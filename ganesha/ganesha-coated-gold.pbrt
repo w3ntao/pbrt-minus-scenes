@@ -1,4 +1,4 @@
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 512 ]
 
 Film "rgb"

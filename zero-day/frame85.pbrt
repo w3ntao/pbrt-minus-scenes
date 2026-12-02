@@ -11,7 +11,7 @@ Film "rgb"
     "integer xresolution" [ 1920 ]
     "string filename" [ "frame85.exr" ]
 
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 1024 ]
 
 

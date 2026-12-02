@@ -1,4 +1,4 @@
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 2048 ]
 Film "rgb"
     "string filename" [ "book.exr" ]

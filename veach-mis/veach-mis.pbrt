@@ -1,5 +1,5 @@
 #PixelFilter "gaussian"
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 16 ]
 #    "string filename" "mis.exr"
 Film "rgb"

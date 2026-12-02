@@ -4,7 +4,7 @@ Integrator "path"
 #Integrator "volpath"
     "integer maxdepth" [ 45 ]
 
-Sampler "sobol"
+Sampler "zsobol"
     "integer pixelsamples" [ 64 ]
 
 PixelFilter "triangle"

@@ -11,7 +11,7 @@ Film "rgb"
     "string filename" [ "killeroo-simple.exr" ]
     "integer yresolution" [ 700 ]
     "integer xresolution" [ 700 ]
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 256 ]
 
 

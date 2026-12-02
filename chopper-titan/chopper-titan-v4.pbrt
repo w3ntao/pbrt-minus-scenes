@@ -9,7 +9,7 @@ LookAt -3 1.5 -10
     0 1 0
 Camera "perspective"
     "float fov" [ 60 ]
-Sampler "sobol"
+Sampler "zsobol"
     "integer pixelsamples" [ 8192 ]
 Integrator "path"
 

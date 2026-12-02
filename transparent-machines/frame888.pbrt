@@ -11,7 +11,7 @@ Film "rgb"
     "float maxcomponentvalue" 15
     "integer yresolution" [ 840 ]
     "integer xresolution" [ 1920 ]
-Sampler "halton"
+Sampler "zsobol"
     "integer pixelsamples" [ 1024 ]
 
 Integrator "path"
